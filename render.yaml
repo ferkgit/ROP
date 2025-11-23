@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rop-api
+    runtime: node
+    repo: https://github.com/your/repo  # change me
+    branch: main
+    buildCommand: "npm install"
+    startCommand: "node src/server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DEFAULT_SERVICE_LEVEL_Z
+        value: 1.65
+      - key: DEFAULT_REVIEW_PERIOD_DAYS
+        value: 7
+      - key: DEFAULT_HORIZON_DAYS
+        value: 90
+      - key: DB_PATH
+        value: /opt/render/project/data/data.sqlite
+    disk:
+      name: data
+      mountPath: /opt/render/project/data
+      sizeGB: 1
